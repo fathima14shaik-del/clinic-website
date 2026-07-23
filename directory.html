@@ -85,6 +85,8 @@
 
     display:flex;
 
+    list-style:none;
+
     justify-content:flex-end;
 
     align-items:center;
@@ -166,9 +168,11 @@
 
 .appointment-btn:hover{
 
-    background:#4FC3F7;
+    background:#07374d;
 
     transform:translateY(-3px);
+
+    color:#fff;
 
     box-shadow:0 10px 25px rgba(41,182,246,.35);
 
@@ -178,9 +182,12 @@
             display: none;
             font-size: 1.7rem;
             color: #fff;
+            flex-direction:column;
+            gap:5px;
             cursor: pointer;
             background: none;
             border: none;
+            margin-left:390px;
         }
 
         .directory-controls {
@@ -372,6 +379,7 @@
 
             .menu-btn {
                 display: block;
+                margin-left:400px;
             }
 
             .nav-links {
@@ -392,20 +400,29 @@
             }
 
             .nav-links.open {
-                max-height: 420px;
+                max-height: 600px;
                 opacity: 1;
                 pointer-events: auto;
             }
 
             .nav-links a {
                 width: 100%;
-                padding: 0.9rem 1rem;
-                border-radius: 12px;
+                padding: 5px 20px;
+                border-radius: 7px;
                 background: rgba(255, 255, 255, 0.08);
             }
 
             .appointment-btn {
-                display: none;
+                display: block;
+                background:#0d47a1;
+                color:#fff;
+                margin-left:5px;
+                margin-top:15px;
+            }
+
+            .appointment-btn:hover {
+                background:#0f5499;
+                color:white;
             }
 
             .directory-controls {
@@ -472,11 +489,11 @@
 
             <li><a href="contact.html">Contact Us</a></li>
 
+            <li><a href="appointment.html" class="appointment-btn">Appointment Booking</a></li>
+
         </ul>
 
-        <a href="appointment.html" class="appointment-btn">
-            Appointment Booking
-        </a>
+       
         <button type="button" class="menu-btn" aria-label="Toggle navigation">
             <i class="fa-solid fa-bars"></i>
         </button>
