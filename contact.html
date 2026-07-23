@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Contact Us | Novacare Clinic</title>
+        <link rel="stylesheet" href="contact.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    </head>
+    <body>
+
+        <header class="header">
+
+            <nav class="navbar">
+
+                <a href="#" class="logo">
+                    <img src="novacare.jpg" alt="Logo">
+                </a>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a class="active" href="index.html">Home</a></li>
+
+                    <li><a href="aboutus.html">About Us</a></li>
+
+                    <li><a href="services.html">Services</a></li>
+
+                    <li><a href="directory.html">Doctors Directory</a></li>
+
+                    <li><a href="testimonials.html">Testimonials</a></li>
+
+                    <li><a href="contact.html">Contact Us</a></li>
+
+                </ul>
+
+                <a href="appointment.html" class="appointment-btn">
+                   Appointment Booking
+                </a>
+
+                <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                   <i class="fa-solid fa-bars"></i>
+                </button>
+
+            </nav>
+
+        </header>
+
+
+
+        <section class="page-header">
+            <h1>Contact Us</h1>
+            <p>We're here to support your health journey. Reach out to schedule a session or ask a question.</p>
+        </section>
+
+        <main class="contact-container">
+
+            <section class="form-card" id="inquiry-form">
+                <h2>Send Us an Inquiry</h2>
+                <p>Fill out the form below and our team will get back to you shortly.</p>
+
+                <form action="#" method="POST" class="contact-form">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="Name" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" placeholder="example@email.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inquiryType">Inquiry Type *</label>
+                        <select id="inquiryType" name="inquiryType" required>
+                            <option value=" " disabled selected>Select an option</option>
+                            <option value="general">General Clinic Inquiry</option>
+                            <option value="session">Book a Session / Appointment</option>
+                            <option value="followup">Patient Follow-up</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="5" placeholder="How can We help you today?" required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </section>
+
+            <aside class="details-card">
+                <h2>Clinic Information</h2>
+
+                <ul class="info-list">
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <strong>Address</strong>
+                            <p>123 Healthcare Blvd, Sarjapur Road <br>Bengaluru</p>
+                        </div>
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <strong>Phone</strong>
+                            <p><a href="tel:+91 98765 43210">+91 98765 43210</a></p>
+                        </div>
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <strong>Email</strong>
+                            <p><a href="mailto:contact@novacareclinic.com">contact@novacareclinic.com</a></p>
+                        </div>
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-clock"></i>
+                        <div>
+                            <strong>Working Hours</strong>
+                            <p>Mon - Fri: 8:00 AM - 6:00 PM<br>Saturday: 9:00 AM - 2:00 PM<br>Sunday: Closed</p>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="map-container">
+                    <h3>Find Us Here</h3>
+                    <iframe
+                       src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15559.336795251747!2d77.77862128259231!3d12.853983219327326!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae72e11fe62b7f%3A0x90fb58b42c41430f!2sSarjapura%2C%20Bengaluru%2C%20Karnataka%20562125!5e0!3m2!1sen!2sin!4v1784789222046!5m2!1sen!2sin"
+                       width="100%"
+                       height="220"
+                       style="border:0;"
+                       allowfullscreen=""
+                       loading="lazy"
+                       referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </aside>
+
+
+        </main>
+
+        <script>
+            const navToggle = document.getElementById('navToggle');
+            const navLinks = document.getElementById('navLinks');
+
+            navToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('open');
+            });
+        </script>
+    </body>
+</html>
