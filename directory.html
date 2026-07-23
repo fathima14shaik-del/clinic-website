@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Doctor Directory</title>
+    <style>
+    
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background:white;
+            color: black; 
+            line-height: 1.6;
+        }
+
+        .header{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:90px;
+
+    background:#0D47A1;
+
+    z-index:1000;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.12);
+
+}
+.navbar{
+
+    position: relative;
+
+    max-width:1400px;
+
+    width:92%;
+
+    height:90px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:80px 1fr auto;
+
+    align-items:center;
+
+    column-gap:40px;
+
+}
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:flex-start;
+
+}
+
+.logo img{
+
+    width:60px;
+
+    height:60px;
+
+    object-fit:contain;
+
+}
+.nav-links{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    align-items:center;
+
+    gap:38px;
+
+}
+
+.nav-links a{
+
+    color:#ffffff;
+
+    font-size:16px;
+
+    font-weight:500;
+
+    transition:.3s;
+
+    position:relative;
+
+}
+
+.nav-links a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-8px;
+
+    width:0;
+
+    height:2px;
+
+    background:#81D4FA;
+
+    transition:.35s;
+
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+
+    color:#81D4FA;
+
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after{
+
+    width:100%;
+
+}
+.appointment-btn{
+
+    margin-left:30px;
+
+    margin-top: 10px;
+
+    padding:14px 28px;
+
+    border-radius:35px;
+
+    background:#29B6F6;
+
+    color:#fff;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    transition:.35s;
+
+    white-space:nowrap;
+
+}
+
+.appointment-btn:hover{
+
+    background:#4FC3F7;
+
+    transform:translateY(-3px);
+
+    box-shadow:0 10px 25px rgba(41,182,246,.35);
+
+}
+
+        .menu-btn {
+            display: none;
+            font-size: 1.7rem;
+            color: #fff;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .directory-controls {
+            width: 100%;
+            max-width: 1200px;
+            margin: 1.5rem auto 2rem;
+            padding: 0 1rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .search-box,
+        .filter-box {
+            width: 100%;
+            max-width: 520px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.85rem 1rem;
+            border-radius: 14px;
+            background: #fff;
+            border: 1px solid rgba(22, 76, 153, 0.7);
+        }
+
+        .search-box label {
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 0.95rem;
+            color: #0f172a;
+            background: transparent;
+        }
+
+        .filter-box select {
+            width: 100%;
+            padding: 1rem 1rem;
+            border-radius: 14px;
+            border: 1px solid rgba(40, 89, 156, 0.7);
+            background: #fff;
+            color: #0f172a;
+            font-size: 0.95rem;
+        }
+
+        .filter-box select option {
+            background: #0f5499;
+            color: #fff;
+            border: 3px solid;
+        }
+
+        .page-header {
+            background: linear-gradient(120deg, rgba(129, 218, 198, 0.3),rgba(219, 231, 228, 0.8));
+            margin-top: 90px;
+            padding: 2rem 1rem 2.5rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: clamp(2rem, 3vw, 2.7rem);
+            margin-bottom: 0.75rem;
+        }
+
+        .page-header p {
+            max-width: 760px;
+            margin: 0 auto;
+            color: #334155;
+            line-height: 1.8;
+        }
+
+        .directory-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            padding: 0 1rem;
+        }
+
+        .doctor-card {
+            background: #ffffff;
+            border: 1px solid rgba(4, 53, 121, 0.6);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 18px 35px rgba(15, 23, 42, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-6px);
+             box-shadow: 6px 8px rgba(72, 103, 206, 0.8);
+        }
+
+        .doctor-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .doctor-content {
+            padding: 1.5rem;
+        }
+
+        .doctor-name {
+            font-size: 1.2rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .doctor-specialty {
+            color: #0f5499;
+            font-weight: 700;
+            margin-bottom: 0.85rem;
+        }
+
+        .doctor-details {
+            display: grid;
+            gap: 0.65rem;
+            margin-bottom: 1.25rem;
+            color: #475569;
+        }
+
+        .doctor-details span {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.95rem;
+        }
+
+
+        .doctor-card a {
+            display: inline-flex;
+            justify-content: center;
+            width: 100%;
+            padding: 0.95rem 0;
+            border-radius: 12px;
+            background: #c7d7f3;
+            color: #0f5499;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        .doctor-card a:hover {
+            background: #0f5499;
+            color: #fff;
+        }
+
+        .footer-section {
+            background: #0f5499;
+            color: white;
+            height: 20vh;
+        }
+
+         .footer-section p {
+            font-size: 17px;
+            margin-left: 480px;
+            padding: 20px;
+            color: #fff;
+         }  
+         
+           .footer-section h2 {
+            font-size: 18px;
+            align-items: center;
+            margin-left: 350px;
+            color: #fff;
+         }   
+
+
+        @media (max-width: 1024px) {
+            .directory-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 740px) {
+            .navbar {
+                grid-template-columns: auto auto 60px;
+                height: auto;
+                padding: 0.75rem 0;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 90px;
+                left: 0;
+                right: 0;
+                background: #0D47A1;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 1rem 1rem;
+                gap: 1rem;
+                max-height: 0;
+                overflow: hidden;
+                opacity: 0;
+                pointer-events: none;
+                transition: max-height 0.3s ease, opacity 0.3s ease;
+            }
+
+            .nav-links.open {
+                max-height: 420px;
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .nav-links a {
+                width: 100%;
+                padding: 0.9rem 1rem;
+                border-radius: 12px;
+                background: rgba(255, 255, 255, 0.08);
+            }
+
+            .appointment-btn {
+                display: none;
+            }
+
+            .directory-controls {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 0 1rem;
+            }
+
+            .search-box,
+            .filter-box {
+                max-width: 100%;
+            }
+
+            .directory-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .doctor-image {
+                width: 100%;
+                height: 390px;
+
+            }
+
+            .footer-section p {
+                text-align: center;
+                display: flex;
+                margin-left: 150px;
+            }
+
+              .footer-section h2 {
+                text-align: center;
+                display: flex;
+                margin-left: 90px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+
+    <nav class="navbar">
+
+        <a href="#" class="logo">
+
+            <img src="novacare logo.jpg" alt="Logo">
+
+            
+
+        </a>
+
+        <ul class="nav-links">
+
+            <li><a class="active" href="index.html">Home</a></li>
+
+            <li><a href="aboutus.html">About Us</a></li>
+
+            <li><a href="services.html">Services</a></li>
+
+            <li><a href="directory.html">Doctors Directory</a></li>
+
+            <li><a href="testimonials.html">Testimonials</a></li>
+
+            <li><a href="contact.html">Contact Us</a></li>
+
+        </ul>
+
+        <a href="appointment.html" class="appointment-btn">
+            Appointment Booking
+        </a>
+        <button type="button" class="menu-btn" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </nav>
+
+</header>
+
+    <section class="page-header" id="home">
+        <h1>Your Health, Our Priority</h1>
+        <p>NovaCare brings together the most trusted doctors and advanced medical care under one roof.
+            With 15+ Years of experience, 50+ specialist doctors and 10,000+ happy patients. We are 
+            committed to providing compassionate, affordable and world-class treatment.
+            From routine checkups to critical care, your health is in safe hands with us.
+        </p>
+    </section>
+
+    <section class="directory-controls">
+
+        <div class="search-box">
+            <label for="search" value="search">Search:</label>
+            <input type="search" id="searchInput" placeholder="Search doctors, specialties, or locations...">
+        </div>
+        <div class="filter-box">
+            <select id="specialtyFilter">
+                <option value="">All specialties</option>
+                <option value="Cardiologist">Cardiologist</option>
+                <option value="Pediatrician">Pediatrician</option>
+                <option value="Dermatologist">Dermatologist</option>
+                <option value="Orthopedic">Orthopedic</option>
+                <option value="Gynecologist">Gynecologist</option>
+                <option value="Ear,Nose,Throat">ENT</option>
+                <option value="Neurologist">Neurologist</option>
+                <option value="Dentist">Dentistry</option>
+            </select>
+        </div>
+
+    </section>
+
+    <section class="directory-grid" id="doctors">
+
+        <article class="doctor-card" data-name="Dr. Rajesh Kohli" data-specialty="Cardiologist">
+            <img class="doctor-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScCscBuJIqHNdljVg2_U1W_se_kMYLbZwbjQl3uYpZLw&s=10" alt="Dr. Rajesh Kohli">
+            <div class="doctor-content">
+                <h2 class="doctor-name">Dr. Rajesh Kohli</h2>
+                <p class="doctor-specialty">Cardiologist</p>
+                <div class="doctor-details">
+                    <span><i class="fa-solid fa-building"></i> Heart Care Clinic</span>
+                    <span><i class="fa-solid fa-calendar-days"></i> 10 years experience</span>
+                    <span><i class="fa-solid fa-location-dot"></i> Downtown medical center</span>
+                </div>
+                 <a href="appointment.html">Book Appointment</a>
+            </div>
+        </article>
+
+        <article class="doctor-card" data-name="Dr. Sneha Joshi" data-specialty="Pediatrician">
+            <img class="doctor-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSm4qDLunQGgO-GFBWDt4f5mCsbkJpL6FzIm1me5SjQTw&s=10" alt="Dr. Sneha Joshi">
+            <div class="doctor-content">
+                <h2 class="doctor-name">Dr. Sneha Joshi</h2>
+                <p class="doctor-specialty">Pediatrician</p>
+                <div class="doctor-details">
+                    <span><i class="fa-solid fa-building"></i> Kids Health Center</span>
+                    <span><i class="fa-solid fa-calendar-days"></i> 8 years experience</span>
+                    <span><i class="fa-solid fa-location-dot"></i> Westside clinic</span>
+                </div>
+                <a href="appointment.html">Book Appointment</a>
+            </div>
+        </article>
+
+        <article class="doctor-card" data-name="Dr. Manoj Gupta" data-specialty="Dermatologist">
+            <img class="doctor-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbZsWsxGVgQufeNGjWPYO_43KJWT5BKs5qeElVMxnd5w&s=10" alt="Dr. Manoj Gupta">
+            <div class="doctor-content">
+                <h2 class="doctor-name">Dr. Manoj Gupta</h2>
+                <p class="doctor-specialty">Dermatologist</p>
+                <div class="doctor-details">
+                    <span><i class="fa-solid fa-building"></i> Skin Wellness Clinic</span>
+                    <span><i class="fa-solid fa-calendar-days"></i> 12 years experience</span>
+                    <span><i class="fa-solid fa-location-dot"></i> Central health hub</span>
+                </div>
+                 <a href="appointment.html">Book Appointment</a>
+            </div>
+        </article>
+
+        <article class="doctor-card" data-name="Dr. Amit Patel" data-specialty="Orthopedic">
+            <img class="doctor-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR40vkD4rE6Mr58mqpLldRXrzDtIHm_hkmpal6GnzevLQ&s=10" alt="Dr. Amit Patel">
+            <div class="doctor-content">
+                <h2 class="doctor-name">Dr. Amit Patel</h2>
+                <p class="doctor-specialty">Orthopedic</p>
+                <div class="doctor-details">
+                    <span><i class="fa-solid fa-building"></i> Mobility Care Center</span>
+                    <span><i class="fa-solid fa-calendar-days"></i> 9 years experience</span>
+                    <span><i class="fa-solid fa-location-dot"></i> Northside hospital</span>
+                </div>
+                 <a href="appointment.html">Book Appointment</a>
+            </div>
+        </article>
+
+        <article class="doctor-card" data-name="Dr. Anjali Mehta" data-specialty="Gynecologist">
+            <img class="doctor-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZARs8B_NIvWVLJP8ICFoLrrWRjuyMITc8eR0s8kyyGA&s=10" alt="Dr. Anjali Mehta">
+            <div class="doctor-content">
+                <h2 class="doctor-name">Dr. Anjali Mehta</h2>
+                <p class="doctor-specialty">Gynecologist</p>
+                <div class="doctor-details">
+                    <span><i class="fa-solid fa-building"></i> Women’s Health Center</span>
+                    <span><i class="fa-solid fa-calendar-days"></i> 11 years experience</span>
+                    <span><i class="fa-solid fa-location-dot"></i> East medical campus</span>
+                </div>
+                 <a href="appointment.html">Book Appointment</a>
+            </div>
+        </article>
+
+        <article class="doctor-card" data-name="Dr. Vikram Singh" data-specialty="ENT">
+            <img class="doctor-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQ0t2iSYxzlMTJH9OBde7UXvgabHkBxDlV-Per9C-H7w&s=10" alt="Dr. Vikram Singh">
+            <div class="doctor-content">
+                <h2 class="doctor-name">Dr. Vikram Singh</h2>
+                <p class="doctor-specialty">ENT</p>
+                <div class="doctor-details">
+                    <span><i class="fa-solid fa-building"></i> Heart Care Clinic</span>
+                    <span><i class="fa-solid fa-calendar-days"></i> 14 years experience</span>
+                    <span><i class="fa-solid fa-location-dot"></i> Riverfront hospital</span>
+                </div>
+                 <a href="appointment.html">Book Appointment</a>
+            </div>
+        </article>
+
+        
+        <article class="doctor-card" data-name="Dr. Kavita Rao" data-specialty="Dentistry">
+            <img class="doctor-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8SYfYyikF5jo6bvbHGRC0f1Dhq59jhTP0BahyqUWH7A&s=10" alt="Dr. Kavita Rao">
+            <div class="doctor-content">
+                <h2 class="doctor-name">Dr. Kavita Rao</h2>
+                <p class="doctor-specialty">Dentist</p>
+                <div class="doctor-details">
+                    <span><i class="fa-solid fa-building"></i> Heart Care Clinic</span>
+                    <span><i class="fa-solid fa-calendar-days"></i> 8 years experience</span>
+                    <span><i class="fa-solid fa-location-dot"></i> Canara hospital</span>
+                </div>
+                 <a href="appointment.html">Book Appointment</a>
+            </div>
+        </article>
+
+        
+        <article class="doctor-card" data-name="Dr. Priya Varma" data-specialty="Neurologist">
+            <img class="doctor-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkOEd5Mz1JD5VW2htcxiDu1aYAyslpy2B-LBoduggleQ&s=10" alt="Dr. Priya Varma">
+            <div class="doctor-content">
+                <h2 class="doctor-name">Dr. Priya Varma</h2>
+                <p class="doctor-specialty">Neurologist</p>
+                <div class="doctor-details">
+                    <span><i class="fa-solid fa-building"></i> Heart Care Clinic</span>
+                    <span><i class="fa-solid fa-calendar-days"></i> 12 years experience</span>
+                    <span><i class="fa-solid fa-location-dot"></i> Rio hospital</span>
+                </div>
+                 <a href="appointment.html">Book Appointment</a>
+            </div>
+        </article>
+
+    </section>
+
+    <footer class="footer-section">
+        <p>&copy; 2026 Nova Care Clinic. | All Rights Reserved. </p>
+    <h2>&#9993; @novacarehelp.com | &#9742; +124 98765 56432 | &#128205; Nagpur, Maharashtra</h2>
+    </footer>
+
+    <script>
+        const menuBtn = document.querySelector('.menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        const searchInput = document.getElementById('searchInput');
+        const specialtyFilter = document.getElementById('specialtyFilter');
+        const doctorCards = document.querySelectorAll('.doctor-card');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+
+        function filterDoctors() {
+            const query = searchInput.value.toLowerCase();
+            const specialty = specialtyFilter.value;
+
+            doctorCards.forEach(card => {
+                const name = card.dataset.name.toLowerCase();
+                const doctorSpecialty = card.dataset.specialty.toLowerCase();
+                const matchesSearch = name.includes(query) || doctorSpecialty.includes(query);
+                const matchesSpecialty = !specialty || doctorSpecialty === specialty.toLowerCase();
+
+                card.style.display = matchesSearch && matchesSpecialty ? 'block' : 'none';
+            });
+        }
+
+        searchInput.addEventListener('input', filterDoctors);
+        specialtyFilter.addEventListener('change', filterDoctors);
+    </script>
+</body>
+</html>
